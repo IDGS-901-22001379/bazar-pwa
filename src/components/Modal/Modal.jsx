@@ -1,5 +1,6 @@
 // src/components/Modal/Modal.jsx
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 
 export default function Modal({ open, title, onClose, children }) {
   useEffect(() => {
@@ -19,9 +20,11 @@ export default function Modal({ open, title, onClose, children }) {
       role="dialog"
     >
       <div
-        className="bg-white rounded shadow p-3"
+        className="rounded shadow p-3"
         style={{
-          maxWidth: 420,
+          background: "#e9f9ef", // verde claro
+          border: "1px solid #bfe9cc",
+          maxWidth: 460,
           width: "90%",
           position: "absolute",
           left: "50%",
@@ -31,11 +34,19 @@ export default function Modal({ open, title, onClose, children }) {
         onClick={(e) => e.stopPropagation()}
       >
         {title && <h5 className="mb-3">{title}</h5>}
+
         <div className="mb-3">{children}</div>
-        <div className="text-end">
+
+        <div className="d-flex justify-content-end gap-2">
           <button className="btn btn-secondary" onClick={onClose}>
             Salir
           </button>
+          <Link className="btn btn-outline-primary" to="/" onClick={onClose}>
+            Home
+          </Link>
+          <Link className="btn btn-success" to="/sales" onClick={onClose}>
+            Ver compras
+          </Link>
         </div>
       </div>
     </div>
